@@ -1,0 +1,26 @@
+Ficha de propuesta:
+
+•	Integrantes: Felipe Arriagada, Diego Daza
+
+•	Nombre del negocio y descripción en tres a cinco líneas: TecnoMovil es un centro comercializador de tablets, teléfonos y notebooks con presencia en distintas sucursales del país. Actualmente controla el stock de cada local en planillas separadas, lo que genera códigos duplicados, errores en el cálculo de precios según las especificaciones técnicas y desorden en la disponibilidad de equipos. Requiere una aplicación de escritorio para registrar los dispositivos de cada sucursal, seguir su estado comercial y calcular automáticamente su precio de venta.
+
+•	Elemento principal, sus datos comunes y sus tipos, con los datos propios de cada tipo y su rango o lista de opciones (C1): dispositivo, con marca, modelo, pulgadas de pantalla (4.0 a 18.0), capacidad de batería (2000 a 15.000 mAh), almacenamiento (64,128,256,512,1024,2048 GB), memoria ram (4,8,12,16,32,64 GB).
+Tablet (si incluye lápiz o no), tipo de pantalla (ips u oled).
+Teléfono tipo de certificación contra el agua (Sin certificación, ip67, ip68), la cantidad de megapíxeles (8 a 200 Mpx).
+Notebook Tipo de uso (ofimática o gamer), cuenta con teclado iluminado (si o no).
+
+•	Valor calculado y regla de cálculo de cada tipo (C2): Precio estimado de venta
+Tablet: $200.000 base + ($5.000 por cada gb de ram) + $30.000 si incluye lápiz + $50.000 si la pantalla es oled.
+Teléfono: $180.000 base + ($500 por cada gb de almacenamiento) + $25.000 si es IP67 o $45.000 si es IP68 + $20.000 si supera los 50 Mpx.
+Notebook: $420.000 base + ($8.000 por cada gb de ram) + $150.000 si es gamer + $25.000 si tiene teclado iluminado.
+
+•	Comportamiento común y tipos que lo comparten (C3): Interfaz Garantizable
+La interfaz representa una cobertura adicional de 1 año frente fallas técnicas del equipo una vez finalizada la garantía legal. Su valor corresponde al costo de contratar esta cobertura y se obtiene aplicando un porcentaje sobre el precio estimado de venta según el tipo de dispositivo: 8% en Tablet (precioEstimadoVenta * 0.08), 12% en Teléfono (precioEstimadoVenta * 0.12) y 10% en Notebook (precioEstimadoVenta * 0.10).
+
+•	Entidad relacionada y sus datos (C4): Sucursal, con código de sucursal, nombre de sucursal, ciudad y teléfono de 9 dígitos. Una sucursal puede tener varios dispositivos asociados.
+
+•	Identificador único: formato y dos ejemplos válidos (C5): Código de dispositivo compuesto por el prefijo del tipo (TB, TL o NB), un guion y cuatro dígitos (TB-1024, NB-0450). Estos códigos no se pueden repetir, cada código es único en cada dispositivo (Si hay un TB-1024 no puede existir un NB-1024).
+
+•	Valores del estado, en orden (C6): En bodega, En vitrina, Reservado y Vendido
+
+•	Para las variantes: límite de elementos por entidad relacionada (R2) y capacidad máxima de cada tipo (R3): Como máximo 5 dispositivos por cada sucursal (R2), y como máximo 4 tablets, 5 teléfonos y 3 notebooks no vendidos en total (R3).
