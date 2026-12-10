@@ -1,4 +1,4 @@
 package model;
 
-public class Notebook {
+public class Notebook{
 }
