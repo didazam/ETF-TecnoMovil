@@ -41,6 +41,11 @@ public class Telefono extends Dispositivo implements Garantizable{
     }
 
     @Override
+    public String getTipo() {
+        return "Telefono";
+    }
+
+    @Override
     public double calcularCostoGarantia() {
         return calcularPrecioEstimado()*0.12;
     }

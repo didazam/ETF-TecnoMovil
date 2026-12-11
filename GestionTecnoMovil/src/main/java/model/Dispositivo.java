@@ -26,8 +26,8 @@ public abstract class Dispositivo{
     }
 
     public void setCodigo(String codigo) {
-        if (codigo.trim().equals("") || codigo == null) {
-            throw new IllegalArgumentException("Seleccione tipo de dispositivo");
+        if (codigo.isEmpty() || codigo == null) {
+            throw new IllegalArgumentException("El codigo debe tener 7 caracteres (ej: TB-1025).");
         }
         this.codigo = codigo;
     }
@@ -110,11 +110,12 @@ public abstract class Dispositivo{
 
     public void setMemoriaRam(int memoriaRam) {
         if (memoriaRam != 4 && memoriaRam != 8 && memoriaRam != 12 && memoriaRam != 16 &&  memoriaRam != 32 && memoriaRam != 64) {
-            throw new IllegalArgumentException("Memoria ram debe ser 4 o 8 o 16 o 32 o 64");
+            throw new IllegalArgumentException("Memoria ram debe ser 4 o 8 o 12 o 16 o 32 o 64");
         }
         this.memoriaRam = memoriaRam;
     }
    public abstract double calcularPrecioEstimado();
+    public abstract String getTipo();
 
 
 }

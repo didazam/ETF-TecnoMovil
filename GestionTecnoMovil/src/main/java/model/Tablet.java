@@ -10,11 +10,11 @@ public class Tablet extends Dispositivo implements Garantizable {
         this.setTipoPantalla(tipoPantalla);
     }
 
-    public Boolean getIncluyeLapiz() {
+    public boolean getIncluyeLapiz() {
         return incluyeLapiz;
     }
 
-    public void setIncluyeLapiz(Boolean incluyeLapiz) {
+    public void setIncluyeLapiz(boolean incluyeLapiz) {
         this.incluyeLapiz = incluyeLapiz;
     }
 
@@ -32,6 +32,9 @@ public class Tablet extends Dispositivo implements Garantizable {
     @Override
     public double calcularPrecioEstimado() {
         return 200000 + this.getMemoriaRam() * 5000 + (this.getIncluyeLapiz() ? 30000 : 0) + (this.getTipoPantalla().equalsIgnoreCase("oled") ? 50000 : 0 );
+    }
+
+        return "Tablet";
     }
 
     @Override

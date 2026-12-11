@@ -35,6 +35,11 @@ public class Notebook extends Dispositivo implements Garantizable{
     }
 
     @Override
+    public String getTipo() {
+        return "Notebook";
+    }
+
+    @Override
     public double calcularCostoGarantia() {
         return calcularPrecioEstimado()*0.10;
     }
