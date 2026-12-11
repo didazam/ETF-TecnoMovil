@@ -10,13 +10,37 @@ public abstract class Dispositivo{
     private int memoriaRam;
     private String estadoDispositivo;
 
-    public Dispositivo(String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam) {
+    public Dispositivo(String codigo, String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam,String estadoDispositivo) {
+        this.setCodigo(codigo);
         this.setMarca(marca);
         this.setModelo(modelo);
         this.setPulgadaPantalla(pulgadaPantalla);
         this.setAlmacenamiento(almacenamiento);
         this.setCapacidadBateria(capacidadBateria);
         this.setMemoriaRam(memoriaRam);
+        this.setEstadoDispositivo(estadoDispositivo);
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        if (codigo.trim().equals("") || codigo == null) {
+            throw new IllegalArgumentException("Seleccione tipo de dispositivo");
+        }
+        this.codigo = codigo;
+    }
+
+    public String getEstadoDispositivo() {
+        return estadoDispositivo;
+    }
+
+    public void setEstadoDispositivo(String estadoDispositivo) {
+        if (estadoDispositivo == null) {
+            throw new IllegalArgumentException("Sellecione un estado dispositivo");
+        }
+        this.estadoDispositivo = estadoDispositivo;
     }
 
     public String getMarca() {
@@ -85,7 +109,7 @@ public abstract class Dispositivo{
     }
 
     public void setMemoriaRam(int memoriaRam) {
-        if (memoriaRam != 4 && memoriaRam != 8 && memoriaRam != 16 &&  memoriaRam != 32 && memoriaRam != 64) {
+        if (memoriaRam != 4 && memoriaRam != 8 && memoriaRam != 12 && memoriaRam != 16 &&  memoriaRam != 32 && memoriaRam != 64) {
             throw new IllegalArgumentException("Memoria ram debe ser 4 o 8 o 16 o 32 o 64");
         }
         this.memoriaRam = memoriaRam;

@@ -14,8 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="632.0" prefWidth="942.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="632.0" prefWidth="942.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DispositivoController">
    <children>
       <Label text="Comercializadora TecnoMovil" textOverrun="CLIP">
          <font>
@@ -70,16 +69,16 @@
                         <Insets />
                      </GridPane.margin>
                   </Label>
-                  <TextField prefWidth="290.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <TextField prefHeight="25.0" prefWidth="238.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <TextField prefHeight="25.0" prefWidth="255.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                  <CheckBox mnemonicParsing="false" text="¿Incluye Teclado iluminado? (notebook)" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-                  <ChoiceBox prefHeight="25.0" prefWidth="306.0" GridPane.columnIndex="1" />
-                  <ChoiceBox prefHeight="25.0" prefWidth="315.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                  <ChoiceBox prefHeight="25.0" prefWidth="340.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                  <ChoiceBox prefHeight="25.0" prefWidth="329.0" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                  <ChoiceBox prefHeight="25.0" prefWidth="343.0" GridPane.columnIndex="3" />
+                  <TextField fx:id="txtMarca" prefWidth="290.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextField fx:id="txtModelo" prefHeight="25.0" prefWidth="238.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <TextField fx:id="txtPulgadas" prefHeight="25.0" prefWidth="255.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <TextField fx:id="txtCapacidadBateria" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <CheckBox fx:id="chkTecladoIluminado" mnemonicParsing="false" text="¿Incluye Teclado iluminado? (notebook)" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                  <ChoiceBox fx:id="cmbTipoDispositivo" prefHeight="25.0" prefWidth="306.0" GridPane.columnIndex="1" />
+                  <ChoiceBox fx:id="cmbAlmacenamiento" prefHeight="25.0" prefWidth="315.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <ChoiceBox fx:id="cmbMemoriaRam" prefHeight="25.0" prefWidth="340.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                  <ChoiceBox fx:id="cmbEstadoDispositivo" prefHeight="25.0" prefWidth="329.0" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                  <ChoiceBox fx:id="cmbTipoUsoNote" prefHeight="25.0" prefWidth="343.0" GridPane.columnIndex="3" />
                   <Label text="Tipo de pantalla (Tablet)" GridPane.columnIndex="2" GridPane.rowIndex="2">
                      <GridPane.margin>
                         <Insets left="20.0" />
@@ -90,10 +89,10 @@
                         <Insets left="20.0" />
                      </GridPane.margin>
                   </Label>
-                  <CheckBox mnemonicParsing="false" text="¿Incluye lapiz? (Tablet)" GridPane.columnIndex="3" GridPane.rowIndex="3" />
-                  <ChoiceBox prefHeight="25.0" prefWidth="301.0" GridPane.columnIndex="3" GridPane.rowIndex="4" />
-                  <ChoiceBox prefHeight="25.0" prefWidth="326.0" GridPane.columnIndex="3" GridPane.rowIndex="2" />
-                  <TextField GridPane.columnIndex="3" GridPane.rowIndex="5" />
+                  <CheckBox fx:id="chkIncluyeLapiz" mnemonicParsing="false" text="¿Incluye lapiz? (Tablet)" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                  <ChoiceBox fx:id="cmbTipoCertificacionTelefono" prefHeight="25.0" prefWidth="301.0" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+                  <ChoiceBox fx:id="cmbTipoPantallaTablet" prefHeight="25.0" prefWidth="326.0" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                  <TextField fx:id="txtCantidadMpxTelefono" GridPane.columnIndex="3" GridPane.rowIndex="5" />
                   <Label text="Cantidad megapixeles (Telefono)" GridPane.columnIndex="2" GridPane.rowIndex="5">
                      <GridPane.margin>
                         <Insets left="20.0" />
@@ -103,17 +102,15 @@
             </GridPane>
          </children>
       </AnchorPane>
-      <TableView prefHeight="277.0" prefWidth="942.0">
+      <TableView fx:id="tblDispositivos" prefHeight="277.0" prefWidth="942.0">
         <columns>
-          <TableColumn prefWidth="99.0" text="Dispositivo" />
-            <TableColumn minWidth="7.0" prefWidth="88.0" text="Marca" />
-            <TableColumn prefWidth="114.0" text="Modelo" />
-            <TableColumn prefWidth="101.0" text="Pulgadas" />
-            <TableColumn prefWidth="110.0" text="Capacidad" />
-            <TableColumn prefWidth="106.0" text="Almacenamiento" />
-            <TableColumn prefWidth="86.0" text="Memoria ram" />
-            <TableColumn prefWidth="110.0" text="Estado dispositivo" />
-            <TableColumn prefWidth="126.0" text="Costo de venta" />
+            <TableColumn fx:id="colMarca" minWidth="7.0" prefWidth="147.0" text="Marca" />
+            <TableColumn fx:id="colModelo" prefWidth="121.0" text="Modelo" />
+            <TableColumn fx:id="colPulgadas" prefWidth="121.0" text="Pulgadas" />
+            <TableColumn fx:id="colCapaBateria" prefWidth="129.0" text="Capacidad de bateria" />
+            <TableColumn fx:id="colAlmacenamiento" prefWidth="148.0" text="Almacenamiento" />
+            <TableColumn fx:id="colMemoriaRam" prefWidth="117.0" text="Memoria ram" />
+            <TableColumn fx:id="colEstadoDispositivo" prefWidth="158.0" text="Estado dispositivo" />
         </columns>
       </TableView>
    </children>

@@ -1,15 +1,13 @@
 package model;
 
-import java.io.Serializable;
-
 public class Tablet extends Dispositivo implements Garantizable {
-    private Boolean incluyeLapiz;
+    private boolean incluyeLapiz;
     private String tipoPantalla;
 
-    public Tablet(String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam, Boolean incluyeLapiz, String tipoPantalla) {
-        super(marca, modelo, pulgadaPantalla, almacenamiento, capacidadBateria, memoriaRam);
-        this.incluyeLapiz = incluyeLapiz;
-        this.tipoPantalla = tipoPantalla;
+    public Tablet(String codigo, String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam, String estadoDispositivo, boolean incluyeLapiz, String tipoPantalla) {
+        super(codigo, marca, modelo, pulgadaPantalla, almacenamiento, capacidadBateria, memoriaRam, estadoDispositivo);
+        this.setIncluyeLapiz(incluyeLapiz);
+        this.setTipoPantalla(tipoPantalla);
     }
 
     public Boolean getIncluyeLapiz() {

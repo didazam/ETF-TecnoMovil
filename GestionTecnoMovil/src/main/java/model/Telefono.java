@@ -5,8 +5,8 @@ public class Telefono extends Dispositivo implements Garantizable{
     private String tipoCertificacion;
     private int CantMpx;
 
-    public Telefono(String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam, int cantMpx, String tipoCertificacion) {
-        super(marca, modelo, pulgadaPantalla, almacenamiento, capacidadBateria, memoriaRam);
+    public Telefono(String codigo,String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam, String estadoDispositivo, int cantMpx, String tipoCertificacion) {
+        super(codigo,marca, modelo, pulgadaPantalla, almacenamiento, capacidadBateria, memoriaRam,estadoDispositivo);
         this.setCantMpx(cantMpx);
         this.setTipoCertificacion(tipoCertificacion);
     }
@@ -37,7 +37,7 @@ public class Telefono extends Dispositivo implements Garantizable{
 
     @Override
     public double calcularPrecioEstimado() {
-        return 180000 + this.getAlmacenamiento() * 500 + (this.getTipoCertificacion().equalsIgnoreCase("ip67") ? 25000 : (this.getTipoCertificacion().equalsIgnoreCase("ip68") ? 45000 : 0) + (this.getCantMpx()>50 ? 20000 : 0));
+        return 180000 + this.getAlmacenamiento() * 500 + (this.getTipoCertificacion().equalsIgnoreCase("ip67") ? 25000 : (this.getTipoCertificacion().equalsIgnoreCase("ip68") ? 45000 : 0)) + (this.getCantMpx()>50 ? 20000 : 0);
     }
 
     @Override
