@@ -34,6 +34,8 @@ public class Tablet extends Dispositivo implements Garantizable {
         return 200000 + this.getMemoriaRam() * 5000 + (this.getIncluyeLapiz() ? 30000 : 0) + (this.getTipoPantalla().equalsIgnoreCase("oled") ? 50000 : 0 );
     }
 
+    @Override
+    public String getTipo() {
         return "Tablet";
     }
 
