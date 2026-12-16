@@ -68,6 +68,9 @@ public class DispositivoController {
         listarDispositivos();
         cmbTipoDispositivo.setOnAction(event -> actualizarCamposTipo());
         actualizarCamposTipo();
+        tblDispositivos.getSelectionModel().selectedItemProperty().addListener(
+                (observable, anterior, seleccionada) -> cargarFormulario(seleccionada)
+        );
     }
     private void actualizarCamposTipo() {
         String tipoSeleccionado = cmbTipoDispositivo.getValue();
