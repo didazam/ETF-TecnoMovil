@@ -7,6 +7,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import model.Dispositivo;
+import model.Notebook;
+import model.Tablet;
+import model.Telefono;
 
 import java.sql.SQLException;
 
@@ -75,7 +78,31 @@ public class DispositivoController {
         txtCantidadMpxTelefono.setDisable(!"Telefono".equals(tipoSeleccionado));
         cmbTipoCertificacionTelefono.setDisable(!"Telefono".equals(tipoSeleccionado));
     }
+    private void cargarFormulario(Dispositivo dispositivo) {
+        if (dispositivo != null) {
+            txtMarca.setText(dispositivo.getMarca());
+            txtModelo.setText(dispositivo.getModelo());
+            txtPulgadas.setText(String.valueOf(dispositivo.getPulgadaPantalla()));
+            txtCapacidadBateria.setText(String.valueOf(dispositivo.getCapacidadBateria()));
+            cmbAlmacenamiento.setValue(String.valueOf(dispositivo.getAlmacenamiento()));
+            cmbMemoriaRam.setValue(String.valueOf(dispositivo.getMemoriaRam()));
+            cmbEstadoDispositivo.setValue(dispositivo.getEstadoDispositivo());
 
+            if (dispositivo instanceof Tablet tablet) {
+                chkIncluyeLapiz.setSelected(tablet.getIncluyeLapiz());
+                cmbTipoPantallaTablet.setValue(tablet.getTipoPantalla());
+                cmbTipoDispositivo.setValue("Tablet");
+            } else if (dispositivo instanceof Notebook notebook) {
+                chkTecladoIluminado.setSelected(notebook.isTecladoIlum());
+                cmbTipoUsoNote.setValue(notebook.getTipoUso());
+                cmbTipoDispositivo.setValue("Notebook");
+            } else if (dispositivo instanceof Telefono telefono) {
+                txtCantidadMpxTelefono.setText(String.valueOf(telefono.getCantMpx()));
+                cmbTipoCertificacionTelefono.setValue(telefono.getTipoCertificacion());
+                cmbTipoDispositivo.setValue("Telefono");
+            }
+        }
+    }
 
 
     private void listarDispositivos() {
