@@ -63,7 +63,21 @@ public class DispositivoController {
         colEstadoDispositivo.setCellValueFactory(new PropertyValueFactory<>("estadoDispositivo"));
         tblDispositivos.setItems(listaDispositivos);
         listarDispositivos();
+        cmbTipoDispositivo.setOnAction(event -> actualizarCamposTipo());
+        actualizarCamposTipo();
     }
+    private void actualizarCamposTipo() {
+        String tipoSeleccionado = cmbTipoDispositivo.getValue();
+        chkIncluyeLapiz.setDisable(!"Tablet".equals(tipoSeleccionado));
+        cmbTipoPantallaTablet.setDisable(!"Tablet".equals(tipoSeleccionado));
+        chkTecladoIluminado.setDisable(!"Notebook".equals(tipoSeleccionado));
+        cmbTipoUsoNote.setDisable(!"Notebook".equals(tipoSeleccionado));
+        txtCantidadMpxTelefono.setDisable(!"Telefono".equals(tipoSeleccionado));
+        cmbTipoCertificacionTelefono.setDisable(!"Telefono".equals(tipoSeleccionado));
+    }
+
+
+
     private void listarDispositivos() {
         try {
             listaDispositivos.setAll(dispositivoDao.listarTodos());
