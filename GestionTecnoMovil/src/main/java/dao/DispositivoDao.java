@@ -5,11 +5,8 @@ import model.Dispositivo;
 import model.Notebook;
 import model.Tablet;
 import model.Telefono;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -55,6 +52,108 @@ public class DispositivoDao {
             }
 
             return dispositivos;
+        }
+    }
+    public boolean insertar(Dispositivo d) throws SQLException {
+        String sql = "INSERT INTO dispositivo (codigo, tipo, marca, modelo, pulgada_pantalla, "
+                + "capacidad_bateria, almacenamiento, memoria_ram, estado_dispositivo, "
+                + "incluye_lapiz, tipo_pantalla, tipo_certificacion, cant_mpx, tipo_uso, teclado_ilum) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection con = DatabaseConection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, d.getCodigo());
+            ps.setString(2, d.getTipo());
+            ps.setString(3, d.getMarca());
+            ps.setString(4, d.getModelo());
+            ps.setDouble(5, d.getPulgadaPantalla());
+            ps.setInt(6, d.getCapacidadBateria());
+            ps.setInt(7, d.getAlmacenamiento());
+            ps.setInt(8, d.getMemoriaRam());
+            ps.setString(9, d.getEstadoDispositivo());
+
+            if (d instanceof Tablet tablet) {
+                ps.setBoolean(10, tablet.getIncluyeLapiz());
+                ps.setString(11, tablet.getTipoPantalla());
+                ps.setNull(12, Types.VARCHAR);
+                ps.setNull(13, Types.INTEGER);
+                ps.setNull(14, Types.VARCHAR);
+                ps.setNull(15, Types.BOOLEAN);
+            } else if (d instanceof Telefono telefono) {
+                ps.setNull(10, Types.BOOLEAN);
+                ps.setNull(11, Types.VARCHAR);
+                ps.setString(12, telefono.getTipoCertificacion());
+                ps.setInt(13, telefono.getCantMpx());
+                ps.setNull(14, Types.VARCHAR);
+                ps.setNull(15, Types.BOOLEAN);
+            } else if (d instanceof Notebook notebook) {
+                ps.setNull(10, Types.BOOLEAN);
+                ps.setNull(11, Types.VARCHAR);
+                ps.setNull(12, Types.VARCHAR);
+                ps.setNull(13, Types.INTEGER);
+                ps.setString(14, notebook.getTipoUso());
+                ps.setBoolean(15, notebook.isTecladoIlum());
+            }
+
+            int filas = ps.executeUpdate();
+            return filas > 0;
+        }
+    }
+
+    public boolean actualizar(Dispositivo d) throws SQLException {
+        String sql = "UPDATE dispositivo SET tipo = ?, marca = ?, modelo = ?, pulgada_pantalla = ?, "
+                + "capacidad_bateria = ?, almacenamiento = ?, memoria_ram = ?, estado_dispositivo = ?, "
+                + "incluye_lapiz = ?, tipo_pantalla = ?, tipo_certificacion = ?, cant_mpx = ?, "
+                + "tipo_uso = ?, teclado_ilum = ? WHERE codigo = ?";
+
+        try (Connection con = DatabaseConection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, d.getTipo());
+            ps.setString(2, d.getMarca());
+            ps.setString(3, d.getModelo());
+            ps.setDouble(4, d.getPulgadaPantalla());
+            ps.setInt(5, d.getCapacidadBateria());
+            ps.setInt(6, d.getAlmacenamiento());
+            ps.setInt(7, d.getMemoriaRam());
+            ps.setString(8, d.getEstadoDispositivo());
+
+            if (d instanceof Tablet tablet) {
+                ps.setBoolean(9, tablet.getIncluyeLapiz());
+                ps.setString(10, tablet.getTipoPantalla());
+                ps.setNull(11, Types.VARCHAR);
+                ps.setNull(12, Types.INTEGER);
+                ps.setNull(13, Types.VARCHAR);
+                ps.setNull(14, Types.BOOLEAN);
+            } else if (d instanceof Telefono telefono) {
+                ps.setNull(9, Types.BOOLEAN);
+                ps.setNull(10, Types.VARCHAR);
+                ps.setString(11, telefono.getTipoCertificacion());
+                ps.setInt(12, telefono.getCantMpx());
+                ps.setNull(13, Types.VARCHAR);
+                ps.setNull(14, Types.BOOLEAN);
+            } else if (d instanceof Notebook notebook) {
+                ps.setNull(9, Types.BOOLEAN);
+                ps.setNull(10, Types.VARCHAR);
+                ps.setNull(11, Types.VARCHAR);
+                ps.setNull(12, Types.INTEGER);
+                ps.setString(13, notebook.getTipoUso());
+                ps.setBoolean(14, notebook.isTecladoIlum());
+            }
+            ps.setString(15, d.getCodigo());
+            int filas = ps.executeUpdate();
+            return filas > 0;
+        }
+    }
+
+    public boolean eliminar(String codigo) throws SQLException {
+        String sql = "DELETE FROM dispositivo WHERE codigo = ?";
+        try (Connection con = DatabaseConection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            int filas = ps.executeUpdate();
+            return filas > 0;
         }
     }
 }

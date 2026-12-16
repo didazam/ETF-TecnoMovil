@@ -14,7 +14,7 @@ import model.Telefono;
 import java.sql.SQLException;
 
 public class DispositivoController {
-
+    @FXML private TextField txtCodigo;
     @FXML private CheckBox chkIncluyeLapiz;
     @FXML private CheckBox chkTecladoIluminado;
     @FXML private ChoiceBox<String> cmbAlmacenamiento;
@@ -83,6 +83,8 @@ public class DispositivoController {
     }
     private void cargarFormulario(Dispositivo dispositivo) {
         if (dispositivo != null) {
+            txtCodigo.setText(dispositivo.getCodigo());
+            txtCodigo.setDisable(true);
             txtMarca.setText(dispositivo.getMarca());
             txtModelo.setText(dispositivo.getModelo());
             txtPulgadas.setText(String.valueOf(dispositivo.getPulgadaPantalla()));
