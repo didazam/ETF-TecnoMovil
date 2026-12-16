@@ -126,6 +126,8 @@ public abstract class Dispositivo{
     }
    public abstract double calcularPrecioEstimado();
     public abstract String getTipo();
-
+    public String getCodigoSucursal() {
+        return sucursal.getCodigo();
+    }
 
 }

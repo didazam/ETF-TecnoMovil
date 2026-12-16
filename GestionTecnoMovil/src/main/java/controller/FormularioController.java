@@ -9,7 +9,8 @@ import model.Dispositivo;
 import model.Notebook;
 import model.Tablet;
 import model.Telefono;
-
+import dao.SucursalDao;
+import model.Sucursal;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -30,7 +31,13 @@ public class FormularioController {
     @FXML private ChoiceBox<String> cmbTipoUsoNote;
     @FXML private CheckBox chkIncluyeLapiz;
     @FXML private CheckBox chkTecladoIluminado;
-
+    @FXML private TextField txtCodigoSucursal;
+    @FXML private TextField txtTelefonoSucursal;
+    @FXML private TextField txtCiudadSucursal;
+    @FXML private TextField txtNombreSucursal;
+    @FXML private ChoiceBox<Sucursal> cmbSucursal;
+    @FXML private CheckBox chkSucursal;
+    private final SucursalDao sucursalDao = new SucursalDao();
     private DispositivoDao dispositivoDao;
     private List<Dispositivo> listaActual;
     private Dispositivo dispositivoEditar;
@@ -46,13 +53,29 @@ public class FormularioController {
         cmbTipoPantallaTablet.setItems(FXCollections.observableArrayList("IPS", "OLED"));
         cmbTipoCertificacionTelefono.setItems(FXCollections.observableArrayList("Sin certificacion", "IP67", "IP68"));
         cmbTipoUsoNote.setItems(FXCollections.observableArrayList("Ofimatica", "Gamer"));
-
+        cargarSucursales();
+        handleNuevaSucursal();
         txtCodigo.setDisable(true);
         cmbTipoDispositivo.setOnAction(event -> actualizarCamposTipo());
         actualizarCamposTipo();
     }
+    private void cargarSucursales() {
+        try {
+            cmbSucursal.setItems(FXCollections.observableArrayList(sucursalDao.lista()));
+        } catch (SQLException e) {
+            mostrarError("No se pudieron cargar las sucursales: " + e.getMessage());
+        }
+    }
+    @FXML
+    private void handleNuevaSucursal() {
+        boolean nueva = chkSucursal.isSelected();
+        cmbSucursal.setDisable(nueva);
+        txtCodigoSucursal.setDisable(!nueva);
+        txtNombreSucursal.setDisable(!nueva);
+        txtCiudadSucursal.setDisable(!nueva);
+        txtTelefonoSucursal.setDisable(!nueva);
+    }
 
-    // Recibe datos desde DispositivoController (IE 2.6.1)
     public void configurar(DispositivoDao dao, List<Dispositivo> listaActual, Dispositivo aEditar) {
         this.dispositivoDao = dao;
         this.listaActual = listaActual;
@@ -64,7 +87,7 @@ public class FormularioController {
             cmbEstadoDispositivo.setDisable(false);
         } else {
             cmbEstadoDispositivo.setValue("En bodega");
-            cmbEstadoDispositivo.setDisable(true); // C6: nuevo equipo parte En bodega
+            cmbEstadoDispositivo.setDisable(true);
         }
     }
 
@@ -98,6 +121,12 @@ public class FormularioController {
         cmbAlmacenamiento.setValue(String.valueOf(dispositivo.getAlmacenamiento()));
         cmbMemoriaRam.setValue(String.valueOf(dispositivo.getMemoriaRam()));
         cmbEstadoDispositivo.setValue(dispositivo.getEstadoDispositivo());
+        for (Sucursal s : cmbSucursal.getItems()) {
+            if (s.getCodigo().equalsIgnoreCase(dispositivo.getSucursal().getCodigo())) {
+                cmbSucursal.setValue(s);
+                break;
+            }
+        }
 
         if (dispositivo instanceof Tablet tablet) {
             chkIncluyeLapiz.setSelected(tablet.getIncluyeLapiz());
@@ -114,7 +143,7 @@ public class FormularioController {
         }
     }
 
-    private Dispositivo crearDispositivoDesdeFormulario() {
+    private Dispositivo crearDispositivoDesdeFormulario(Sucursal sucursal) {
         String tipoSeleccionado = cmbTipoDispositivo.getValue();
         if (tipoSeleccionado == null) {
             throw new IllegalArgumentException("Seleccione un tipo de dispositivo.");
@@ -134,16 +163,16 @@ public class FormularioController {
         switch (tipoSeleccionado) {
             case "Tablet":
                 return new Tablet(codigo, marca, modelo, pulgadas, almacenamiento,
-                        capacidadBateria, memoriaRam, estadoDispositivo,
+                        capacidadBateria, memoriaRam, estadoDispositivo, sucursal,
                         chkIncluyeLapiz.isSelected(), cmbTipoPantallaTablet.getValue());
             case "Notebook":
                 return new Notebook(codigo, marca, modelo, pulgadas, almacenamiento,
-                        capacidadBateria, memoriaRam, estadoDispositivo,
+                        capacidadBateria, memoriaRam, estadoDispositivo, sucursal,
                         cmbTipoUsoNote.getValue(), chkTecladoIluminado.isSelected());
             case "Telefono":
                 int cantMpx = Integer.parseInt(txtCantidadMpxTelefono.getText().trim());
                 return new Telefono(codigo, marca, modelo, pulgadas, almacenamiento,
-                        capacidadBateria, memoriaRam, estadoDispositivo,
+                        capacidadBateria, memoriaRam, estadoDispositivo, sucursal,
                         cantMpx, cmbTipoCertificacionTelefono.getValue());
             default:
                 throw new IllegalArgumentException("Tipo de dispositivo no valido.");
@@ -161,11 +190,24 @@ public class FormularioController {
         }
         return String.format("%s-%04d", prefijo, max + 1);
     }
-
     @FXML
     private void handleGuardar() {
         try {
-            Dispositivo d = crearDispositivoDesdeFormulario();
+            Sucursal sucursal;
+            if (chkSucursal.isSelected()) {
+                sucursal = new Sucursal(
+                        txtCodigoSucursal.getText(),
+                        txtNombreSucursal.getText(),
+                        txtCiudadSucursal.getText(),
+                        txtTelefonoSucursal.getText()
+                );
+            } else {
+                sucursal = cmbSucursal.getValue();
+            }
+            Dispositivo d = crearDispositivoDesdeFormulario(sucursal);
+            if (chkSucursal.isSelected()) {
+                sucursalDao.insertar(sucursal);
+            }
             if (dispositivoEditar == null) {
                 dispositivoDao.insertar(d);
             } else {
@@ -200,6 +242,13 @@ public class FormularioController {
             cmbTipoDispositivo.setValue(null);
             cmbEstadoDispositivo.setValue("En bodega");
         }
+        chkSucursal.setSelected(false);
+        cmbSucursal.setValue(null);
+        txtCodigoSucursal.clear();
+        txtNombreSucursal.clear();
+        txtCiudadSucursal.clear();
+        txtTelefonoSucursal.clear();
+        handleNuevaSucursal();
         txtMarca.clear();
         txtModelo.clear();
         txtPulgadas.clear();

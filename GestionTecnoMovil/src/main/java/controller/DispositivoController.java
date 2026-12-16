@@ -17,7 +17,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 public class DispositivoController {
-
+    @FXML private TableColumn<Dispositivo, String> colSucursal;
     @FXML private TableColumn<Dispositivo, String> colCodigo;
     @FXML private TableColumn<Dispositivo, Integer> colAlmacenamiento;
     @FXML private TableColumn<Dispositivo, Integer> colCapaBateria;
@@ -31,7 +31,7 @@ public class DispositivoController {
     private final DispositivoDao dispositivoDao = new DispositivoDao();
     private ObservableList<Dispositivo> listaDispositivos = FXCollections.observableArrayList();
     public void initialize() {
-
+        colSucursal.setCellValueFactory(new PropertyValueFactory<>("codigoSucursal"));
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         colMarca.setCellValueFactory(new PropertyValueFactory<>("marca"));
         colModelo.setCellValueFactory(new PropertyValueFactory<>("modelo"));
