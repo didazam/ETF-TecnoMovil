@@ -4,8 +4,8 @@ public class Notebook extends Dispositivo implements Garantizable{
     private String TipoUso;
     private boolean TecladoIlum;
 
-    public Notebook(String codigo, String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam, String estadoDispositivo, String tipoUso, boolean tecladoIlum) {
-        super(codigo, marca, modelo, pulgadaPantalla, almacenamiento, capacidadBateria, memoriaRam, estadoDispositivo);
+    public Notebook(String codigo, String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam, String estadoDispositivo,Sucursal sucursal, String tipoUso, boolean tecladoIlum) {
+        super(codigo, marca, modelo, pulgadaPantalla, almacenamiento, capacidadBateria, memoriaRam, estadoDispositivo,sucursal);
         this.setTecladoIlum(tecladoIlum);
         this.setTipoUso(tipoUso);
     }

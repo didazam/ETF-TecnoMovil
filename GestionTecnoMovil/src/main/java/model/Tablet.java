@@ -4,8 +4,8 @@ public class Tablet extends Dispositivo implements Garantizable {
     private boolean incluyeLapiz;
     private String tipoPantalla;
 
-    public Tablet(String codigo, String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam, String estadoDispositivo, boolean incluyeLapiz, String tipoPantalla) {
-        super(codigo, marca, modelo, pulgadaPantalla, almacenamiento, capacidadBateria, memoriaRam, estadoDispositivo);
+    public Tablet(String codigo, String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam, String estadoDispositivo,Sucursal sucursal, boolean incluyeLapiz, String tipoPantalla) {
+        super(codigo, marca, modelo, pulgadaPantalla, almacenamiento, capacidadBateria, memoriaRam, estadoDispositivo,sucursal);
         this.setIncluyeLapiz(incluyeLapiz);
         this.setTipoPantalla(tipoPantalla);
     }

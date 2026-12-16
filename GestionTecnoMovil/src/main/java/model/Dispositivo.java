@@ -9,8 +9,9 @@ public abstract class Dispositivo{
     private int almacenamiento;
     private int memoriaRam;
     private String estadoDispositivo;
+    private Sucursal sucursal;
 
-    public Dispositivo(String codigo, String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam,String estadoDispositivo) {
+    public Dispositivo(String codigo, String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam,String estadoDispositivo, Sucursal sucursal) {
         this.setCodigo(codigo);
         this.setMarca(marca);
         this.setModelo(modelo);
@@ -19,6 +20,7 @@ public abstract class Dispositivo{
         this.setCapacidadBateria(capacidadBateria);
         this.setMemoriaRam(memoriaRam);
         this.setEstadoDispositivo(estadoDispositivo);
+        this.setSucursal(sucursal);
     }
 
     public String getCodigo() {
@@ -42,7 +44,15 @@ public abstract class Dispositivo{
         }
         this.estadoDispositivo = estadoDispositivo;
     }
-
+    public Sucursal getSucursal() {
+        return sucursal;
+    }
+    public void setSucursal(Sucursal sucursal) {
+        if (sucursal == null) {
+            throw new IllegalArgumentException("Debe seleccionar una sucursal.");
+        }
+        this.sucursal = sucursal;
+    }
     public String getMarca() {
         return marca;
     }

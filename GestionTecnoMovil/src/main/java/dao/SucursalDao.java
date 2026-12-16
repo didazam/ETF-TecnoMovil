@@ -30,6 +30,24 @@ public class SucursalDao {
             return sucursales;
         }
     }
+    public Sucursal buscarPorCodigo(String codigo) throws SQLException {
+        String sql = "SELECT * FROM sucursal WHERE codigo = ?";
+        try (Connection con = DatabaseConection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Sucursal(
+                            rs.getString("codigo"),
+                            rs.getString("nombre"),
+                            rs.getString("ciudad"),
+                            rs.getString("telefono")
+                    );
+                }
+            }
+        }
+        return null;
+    }
     public boolean insertar(Sucursal s) throws SQLException {
         String sql = "INSERT INTO sucursal (codigo, nombre, ciudad, telefono) VALUES (?, ?, ?, ?)";
         try (Connection con = DatabaseConection.getConnection();
@@ -69,5 +87,5 @@ public class SucursalDao {
                 return rowsAffected > 0;
             }
         }
-    }
 }
+

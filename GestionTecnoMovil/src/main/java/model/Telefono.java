@@ -5,8 +5,8 @@ public class Telefono extends Dispositivo implements Garantizable{
     private String tipoCertificacion;
     private int CantMpx;
 
-    public Telefono(String codigo,String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam, String estadoDispositivo, int cantMpx, String tipoCertificacion) {
-        super(codigo,marca, modelo, pulgadaPantalla, almacenamiento, capacidadBateria, memoriaRam,estadoDispositivo);
+    public Telefono(String codigo,String marca, String modelo, double pulgadaPantalla, int almacenamiento, int capacidadBateria, int memoriaRam, String estadoDispositivo,Sucursal sucursal, int cantMpx, String tipoCertificacion) {
+        super(codigo,marca, modelo, pulgadaPantalla, almacenamiento, capacidadBateria, memoriaRam,estadoDispositivo,sucursal);
         this.setCantMpx(cantMpx);
         this.setTipoCertificacion(tipoCertificacion);
     }
