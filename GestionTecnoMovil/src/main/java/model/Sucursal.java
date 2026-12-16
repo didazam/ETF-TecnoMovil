@@ -3,13 +3,13 @@ package model;
 public class Sucursal {
     private String codigo;
     private String nombre;
-    private String direccion;
+    private String ciudad;
     private String telefono;
 
-    public Sucursal(String codigo, String nombre, String direccion, String telefono) {
+    public Sucursal(String codigo, String nombre, String ciudad, String telefono) {
         this.setCodigo(codigo);
         this.setNombre(nombre);
-        this.setDireccion(direccion);
+        this.setCiudad(ciudad);
         this.setTelefono(telefono);
     }
 
@@ -35,15 +35,15 @@ public class Sucursal {
         this.nombre = nombre.trim();
     }
 
-    public String getDireccion() {
-        return direccion;
+    public String getCiudad() {
+        return ciudad;
     }
 
-    public void setDireccion(String direccion) {
-        if(direccion==null || direccion.trim().isEmpty()){
-            throw new IllegalArgumentException("La dirección no puede estar vacía.");
+    public void setCiudad(String ciudad) {
+        if(ciudad==null || ciudad.trim().isEmpty()){
+            throw new IllegalArgumentException("La ciudad no puede estar vacía.");
         }
-        this.direccion = direccion.trim();
+        this.ciudad = ciudad.trim();
     }
 
     public String getTelefono() {
@@ -55,5 +55,9 @@ public class Sucursal {
             throw new IllegalArgumentException("El teléfono no puede estar vacío.");
         }
         this.telefono = telefono.trim();
+    }
+    @Override
+    public String toString() {
+        return codigo + " - " + nombre + " (" + ciudad + ")";
     }
 }

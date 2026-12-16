@@ -6,14 +6,16 @@
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="525.0" prefWidth="948.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.FormularioController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="603.0" prefWidth="955.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.FormularioController">
    <children>
       <Label text="Comercializadora TecnoMovil" textOverrun="CLIP">
          <font>
@@ -98,22 +100,71 @@
                         <Insets left="20.0" />
                      </GridPane.margin>
                   </Label>
-                  <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#handleGuardar" text="Guardar" GridPane.columnIndex="2" GridPane.rowIndex="7">
-                     <GridPane.margin>
-                        <Insets left="20.0" />
-                     </GridPane.margin>
-                  </Button>
-                  <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#handleCancelar" text="Cancelar" GridPane.columnIndex="3" GridPane.rowIndex="7" />
                   <Label fx:id="lblCodigo" text="Codigo" GridPane.rowIndex="1" />
                   <TextField fx:id="txtCodigo" prefWidth="290.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#handleLimpiar" text="Limpiar" GridPane.columnIndex="2" GridPane.rowIndex="8">
-                     <GridPane.margin>
-                        <Insets left="20.0" />
-                     </GridPane.margin>
-                  </Button>
                </children>
             </GridPane>
          </children>
       </AnchorPane>
+      <Pane prefHeight="189.0" prefWidth="955.0">
+         <children>
+            <Label layoutX="14.0" layoutY="3.0" text=" Sucursal asociada">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="18.0" />
+               </font>
+            </Label>
+            <CheckBox fx:id="chkSucursal" layoutX="17.0" layoutY="69.0" mnemonicParsing="false" onAction="#handleNuevaSucursal" text="¿Registrar nueva sucursal?">
+               <padding>
+                  <Insets left="20.0" />
+               </padding>
+            </CheckBox>
+            <ChoiceBox fx:id="cmbSucursal" layoutX="21.0" layoutY="31.0" prefHeight="25.0" prefWidth="427.0" />
+            <GridPane layoutX="11.0" layoutY="90.0" prefHeight="98.0" prefWidth="907.0">
+              <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="224.0" minWidth="0.0" prefWidth="133.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="458.0" minWidth="10.0" prefWidth="279.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="382.0" minWidth="10.0" prefWidth="192.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="372.0" minWidth="10.0" prefWidth="309.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints maxHeight="52.0" minHeight="10.0" prefHeight="51.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="49.0" minHeight="10.0" prefHeight="47.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <TextField fx:id="txtCodigoSucursal" prefHeight="25.0" prefWidth="287.0" GridPane.columnIndex="1" />
+                  <TextField fx:id="txtNombreSucursal" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Codigo ">
+                     <GridPane.margin>
+                        <Insets left="20.0" />
+                     </GridPane.margin>
+                  </Label>
+                  <Label text="Nombre" GridPane.rowIndex="1">
+                     <GridPane.margin>
+                        <Insets left="20.0" />
+                     </GridPane.margin>
+                  </Label>
+                  <Label text="Ciudad" GridPane.columnIndex="2">
+                     <GridPane.margin>
+                        <Insets left="20.0" />
+                     </GridPane.margin>
+                  </Label>
+                  <Label text="Numero de Telefono" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                     <GridPane.margin>
+                        <Insets left="20.0" />
+                     </GridPane.margin>
+                  </Label>
+                  <TextField fx:id="txtCiudadSucursal" GridPane.columnIndex="3" />
+                  <TextField fx:id="txtTelefonoSucursal" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+               </children>
+            </GridPane>
+         </children>
+      </Pane>
+      <ToolBar prefHeight="57.0" prefWidth="955.0">
+         <items>
+            <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#handleGuardar" text="Guardar" />
+            <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#handleLimpiar" text="Limpiar" />
+            <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#handleCancelar" text="Cancelar" />
+         </items>
+      </ToolBar>
    </children>
 </VBox>
