@@ -66,20 +66,30 @@ public class DispositivoController {
         colEstadoDispositivo.setCellValueFactory(new PropertyValueFactory<>("estadoDispositivo"));
         tblDispositivos.setItems(listaDispositivos);
         listarDispositivos();
+        txtCodigo.setDisable(true);
         cmbTipoDispositivo.setOnAction(event -> actualizarCamposTipo());
         actualizarCamposTipo();
         tblDispositivos.getSelectionModel().selectedItemProperty().addListener(
                 (observable, anterior, seleccionada) -> cargarFormulario(seleccionada)
         );
+
     }
     private void actualizarCamposTipo() {
         String tipoSeleccionado = cmbTipoDispositivo.getValue();
+        if (tblDispositivos.getSelectionModel().getSelectedItem() == null) {
+            if (tipoSeleccionado != null) {
+                txtCodigo.setText(generarCodigo(tipoSeleccionado));
+            } else {
+                txtCodigo.clear();
+            }
+        }
         chkIncluyeLapiz.setDisable(!"Tablet".equals(tipoSeleccionado));
         cmbTipoPantallaTablet.setDisable(!"Tablet".equals(tipoSeleccionado));
         chkTecladoIluminado.setDisable(!"Notebook".equals(tipoSeleccionado));
         cmbTipoUsoNote.setDisable(!"Notebook".equals(tipoSeleccionado));
         txtCantidadMpxTelefono.setDisable(!"Telefono".equals(tipoSeleccionado));
         cmbTipoCertificacionTelefono.setDisable(!"Telefono".equals(tipoSeleccionado));
+
     }
     private void cargarFormulario(Dispositivo dispositivo) {
         if (dispositivo != null) {
@@ -108,9 +118,9 @@ public class DispositivoController {
             }
         }
     }
-    private Dispositivo crearDispositivoDesdeFormulario() {
+    private Dispositivo crearDispositivoDesdeFormulario(String codigoExistente) {
         String tipoSeleccionado = cmbTipoDispositivo.getValue();
-        String codigo = "DISP-" + System.currentTimeMillis(); // Generar un código único
+        String codigo = (codigoExistente != null) ? codigoExistente : generarCodigo(tipoSeleccionado);
         String marca = txtMarca.getText();
         String modelo = txtModelo.getText();
         double pulgadas = Double.parseDouble(txtPulgadas.getText());
@@ -135,6 +145,86 @@ public class DispositivoController {
             default:
                 throw new IllegalArgumentException("Tipo de dispositivo no válido");
         }
+    }
+    private String generarCodigo(String tipo) {
+        String prefijo = tipo.equals("Tablet") ? "TB" : (tipo.equals("Notebook") ? "NB" : "TL");
+        int max = 1000;
+        for (Dispositivo d : listaDispositivos) {
+            int num = Integer.parseInt(d.getCodigo().substring(3));
+            if (num > max) {
+                max = num;
+            }
+        }
+        return String.format("%s-%04d", prefijo, max + 1);
+    }
+    @FXML
+    private void handleAnadir() {
+        try {
+            Dispositivo nuevo = crearDispositivoDesdeFormulario(null);
+            dispositivoDao.insertar(nuevo);
+            listarDispositivos();
+            handleLimpiar();
+        } catch (Exception e) {
+            mostrarError(e.getMessage());
+        }
+    }
+    @FXML
+    private void handleModificar() {
+        Dispositivo seleccionado = tblDispositivos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarError("Seleccione un dispositivo de la tabla.");
+            return;
+        }
+        try {
+            Dispositivo actualizado = crearDispositivoDesdeFormulario(seleccionado.getCodigo());
+            dispositivoDao.actualizar(actualizado);
+            listarDispositivos();
+            handleLimpiar();
+        } catch (Exception e) {
+            mostrarError(e.getMessage());
+        }
+    }
+    @FXML
+    private void handleEliminar() {
+        Dispositivo seleccionado = tblDispositivos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarError("Seleccione un dispositivo de la tabla.");
+            return;
+        }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminacion");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Eliminar " + seleccionado.getCodigo() + "?");
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            try {
+                dispositivoDao.eliminar(seleccionado.getCodigo());
+                listarDispositivos();
+                handleLimpiar();
+            } catch (SQLException e) {
+                mostrarError(e.getMessage());
+            }
+        }
+    }
+    @FXML
+    private void handleLimpiar() {
+
+        tblDispositivos.getSelectionModel().clearSelection();
+        txtCodigo.clear();
+        txtMarca.clear();
+        txtModelo.clear();
+        txtPulgadas.clear();
+        txtCapacidadBateria.clear();
+        txtCantidadMpxTelefono.clear();
+        cmbTipoDispositivo.setValue(null);
+        cmbAlmacenamiento.setValue(null);
+        cmbMemoriaRam.setValue(null);
+        cmbEstadoDispositivo.setValue("En bodega");
+        cmbTipoPantallaTablet.setValue(null);
+        cmbTipoCertificacionTelefono.setValue(null);
+        cmbTipoUsoNote.setValue(null);
+        chkIncluyeLapiz.setSelected(false);
+        chkTecladoIluminado.setSelected(false);
+        actualizarCamposTipo();
     }
 
 
