@@ -2,16 +2,10 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.control.ToolBar?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -25,99 +19,6 @@
             <Insets left="10.0" top="10.0" />
          </padding>
       </Label>
-      <AnchorPane prefHeight="318.0" prefWidth="942.0">
-         <children>
-            <GridPane layoutX="23.0" layoutY="9.0" prefHeight="308.0" prefWidth="896.0">
-              <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="448.0" minWidth="0.0" prefWidth="121.0" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="448.0" minWidth="0.0" prefWidth="279.0" />
-                  <ColumnConstraints halignment="LEFT" hgrow="ALWAYS" maxWidth="398.0" minWidth="30.0" prefWidth="199.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="369.0" minWidth="10.0" prefWidth="297.0" />
-              </columnConstraints>
-              <rowConstraints>
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints maxHeight="39.0" minHeight="10.0" prefHeight="39.0" vgrow="SOMETIMES" />
-                <RowConstraints maxHeight="39.0" minHeight="10.0" prefHeight="39.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <children>
-                  <Label text="Marca" GridPane.rowIndex="2" />
-                  <Label text="Modelo" GridPane.rowIndex="3" />
-                  <Label text="Pulgadas de pantalla" GridPane.rowIndex="4" />
-                  <Label text="Capacidad de bateria" GridPane.rowIndex="5" />
-                  <Label text="Memoria ram" GridPane.rowIndex="7">
-                     <GridPane.margin>
-                        <Insets />
-                     </GridPane.margin>
-                  </Label>
-                  <Label text="Estado del dispositivo" GridPane.rowIndex="8">
-                     <GridPane.margin>
-                        <Insets />
-                     </GridPane.margin>
-                  </Label>
-                  <Label text="Tipo de uso (Notebook)" GridPane.columnIndex="2" GridPane.rowIndex="1">
-                     <GridPane.margin>
-                        <Insets left="20.0" />
-                     </GridPane.margin>
-                  </Label>
-                  <Label prefHeight="17.0" prefWidth="103.0" text="Tipo de dispositivo" />
-                  <Label text="Almacenamiento" GridPane.rowIndex="6">
-                     <GridPane.margin>
-                        <Insets />
-                     </GridPane.margin>
-                  </Label>
-                  <TextField fx:id="txtMarca" prefWidth="290.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <TextField fx:id="txtModelo" prefHeight="25.0" prefWidth="238.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                  <TextField fx:id="txtPulgadas" prefHeight="25.0" prefWidth="255.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                  <TextField fx:id="txtCapacidadBateria" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                  <CheckBox fx:id="chkTecladoIluminado" mnemonicParsing="false" text="¿Incluye Teclado iluminado? (notebook)" GridPane.columnIndex="3" GridPane.rowIndex="2" />
-                  <ChoiceBox fx:id="cmbTipoDispositivo" prefHeight="25.0" prefWidth="306.0" GridPane.columnIndex="1" />
-                  <ChoiceBox fx:id="cmbAlmacenamiento" prefHeight="25.0" prefWidth="315.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                  <ChoiceBox fx:id="cmbMemoriaRam" prefHeight="25.0" prefWidth="340.0" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                  <ChoiceBox fx:id="cmbEstadoDispositivo" prefHeight="25.0" prefWidth="329.0" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-                  <ChoiceBox fx:id="cmbTipoUsoNote" prefHeight="25.0" prefWidth="343.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-                  <Label text="Tipo de pantalla (Tablet)" GridPane.columnIndex="2" GridPane.rowIndex="3">
-                     <GridPane.margin>
-                        <Insets left="20.0" />
-                     </GridPane.margin>
-                  </Label>
-                  <Label text="Tipo de certificacion (Telefono)" GridPane.columnIndex="2" GridPane.rowIndex="5">
-                     <GridPane.margin>
-                        <Insets left="20.0" />
-                     </GridPane.margin>
-                  </Label>
-                  <CheckBox fx:id="chkIncluyeLapiz" mnemonicParsing="false" text="¿Incluye lapiz? (Tablet)" GridPane.columnIndex="3" GridPane.rowIndex="4" />
-                  <ChoiceBox fx:id="cmbTipoCertificacionTelefono" prefHeight="25.0" prefWidth="301.0" GridPane.columnIndex="3" GridPane.rowIndex="5" />
-                  <ChoiceBox fx:id="cmbTipoPantallaTablet" prefHeight="25.0" prefWidth="326.0" GridPane.columnIndex="3" GridPane.rowIndex="3" />
-                  <TextField fx:id="txtCantidadMpxTelefono" GridPane.columnIndex="3" GridPane.rowIndex="6" />
-                  <Label text="Cantidad megapixeles (Telefono)" GridPane.columnIndex="2" GridPane.rowIndex="6">
-                     <GridPane.margin>
-                        <Insets left="20.0" />
-                     </GridPane.margin>
-                  </Label>
-                  <Button fx:id="btnAñadir" mnemonicParsing="false" onAction="#handleAnadir" text="Añadir" GridPane.columnIndex="2" GridPane.rowIndex="7">
-                     <GridPane.margin>
-                        <Insets left="20.0" />
-                     </GridPane.margin>
-                  </Button>
-                  <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#handleEliminar" text="Eliminar" GridPane.columnIndex="2" GridPane.rowIndex="8">
-                     <GridPane.margin>
-                        <Insets left="20.0" />
-                     </GridPane.margin>
-                  </Button>
-                  <Button fx:id="btnModificar" mnemonicParsing="false" onAction="#handleModificar" text="Modificar" GridPane.columnIndex="3" GridPane.rowIndex="7" />
-                  <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#handleLimpiar" text="Limpiar" GridPane.columnIndex="3" GridPane.rowIndex="8" />
-                  <Label fx:id="lblCodigo" text="Codigo" GridPane.rowIndex="1" />
-                  <TextField fx:id="txtCodigo" prefWidth="290.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-               </children>
-            </GridPane>
-         </children>
-      </AnchorPane>
       <TableView fx:id="tblDispositivos" prefHeight="277.0" prefWidth="942.0">
         <columns>
             <TableColumn fx:id="colCodigo" prefWidth="103.0" text="Codigo" />
@@ -129,6 +30,16 @@
             <TableColumn fx:id="colMemoriaRam" prefWidth="110.0" text="Memoria ram" />
             <TableColumn fx:id="colEstadoDispositivo" prefWidth="145.0" text="Estado dispositivo" />
         </columns>
+         <VBox.margin>
+            <Insets top="10.0" />
+         </VBox.margin>
       </TableView>
+      <ToolBar prefHeight="40.0" prefWidth="200.0">
+        <items>
+            <Button fx:id="btnAñadir" mnemonicParsing="false" onAction="#handleAnadir" text="Añadir" />
+            <Button fx:id="btnModificar" mnemonicParsing="false" onAction="#handleModificar" text="Modificar" />
+            <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#handleEliminar" text="Eliminar" />
+        </items>
+      </ToolBar>
    </children>
 </VBox>
