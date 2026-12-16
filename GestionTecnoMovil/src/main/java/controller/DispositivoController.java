@@ -106,6 +106,34 @@ public class DispositivoController {
             }
         }
     }
+    private Dispositivo crearDispositivoDesdeFormulario() {
+        String tipoSeleccionado = cmbTipoDispositivo.getValue();
+        String codigo = "DISP-" + System.currentTimeMillis(); // Generar un código único
+        String marca = txtMarca.getText();
+        String modelo = txtModelo.getText();
+        double pulgadas = Double.parseDouble(txtPulgadas.getText());
+        int capacidadBateria = Integer.parseInt(txtCapacidadBateria.getText());
+        int almacenamiento = Integer.parseInt(cmbAlmacenamiento.getValue());
+        int memoriaRam = Integer.parseInt(cmbMemoriaRam.getValue());
+        String estadoDispositivo = cmbEstadoDispositivo.getValue();
+
+        switch (tipoSeleccionado) {
+            case "Tablet":
+                boolean incluyeLapiz = chkIncluyeLapiz.isSelected();
+                String tipoPantalla = cmbTipoPantallaTablet.getValue();
+                return new Tablet(codigo, marca, modelo, pulgadas, almacenamiento, capacidadBateria, memoriaRam, estadoDispositivo, incluyeLapiz, tipoPantalla);
+            case "Notebook":
+                boolean tecladoIluminado = chkTecladoIluminado.isSelected();
+                String tipoUso = cmbTipoUsoNote.getValue();
+                return new Notebook(codigo, marca, modelo, pulgadas, almacenamiento, capacidadBateria, memoriaRam, estadoDispositivo, tipoUso, tecladoIluminado);
+            case "Telefono":
+                int cantMpx = Integer.parseInt(txtCantidadMpxTelefono.getText());
+                String tipoCertificacion = cmbTipoCertificacionTelefono.getValue();
+                return new Telefono(codigo, marca, modelo, pulgadas, almacenamiento, capacidadBateria, memoriaRam, estadoDispositivo, cantMpx, tipoCertificacion);
+            default:
+                throw new IllegalArgumentException("Tipo de dispositivo no válido");
+        }
+    }
 
 
     private void listarDispositivos() {
