@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="632.0" prefWidth="942.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DispositivoController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="632.0" prefWidth="942.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DispositivoController">
    <children>
       <Label text="Comercializadora TecnoMovil" textOverrun="CLIP">
          <font>
@@ -21,14 +21,15 @@
       </Label>
       <TableView fx:id="tblDispositivos" prefHeight="277.0" prefWidth="942.0">
         <columns>
-            <TableColumn fx:id="colCodigo" prefWidth="103.0" text="Codigo" />
-            <TableColumn fx:id="colMarca" minWidth="7.0" prefWidth="106.0" text="Marca" />
-            <TableColumn fx:id="colModelo" prefWidth="104.0" text="Modelo" />
-            <TableColumn fx:id="colPulgadas" prefWidth="102.0" text="Pulgadas" />
-            <TableColumn fx:id="colCapaBateria" prefWidth="143.0" text="Capacidad de bateria" />
-            <TableColumn fx:id="colAlmacenamiento" prefWidth="128.0" text="Almacenamiento" />
-            <TableColumn fx:id="colMemoriaRam" prefWidth="110.0" text="Memoria ram" />
-            <TableColumn fx:id="colEstadoDispositivo" prefWidth="145.0" text="Estado dispositivo" />
+            <TableColumn fx:id="colSucursal" prefWidth="78.0" text="Sucursal" />
+            <TableColumn fx:id="colCodigo" prefWidth="59.0" text="Codigo" />
+            <TableColumn fx:id="colMarca" minWidth="7.0" prefWidth="96.5" text="Marca" />
+            <TableColumn fx:id="colModelo" prefWidth="89.0" text="Modelo" />
+            <TableColumn fx:id="colPulgadas" prefWidth="94.5" text="Pulgadas" />
+            <TableColumn fx:id="colCapaBateria" prefWidth="127.0" text="Capacidad de bateria" />
+            <TableColumn fx:id="colAlmacenamiento" prefWidth="122.0" text="Almacenamiento" />
+            <TableColumn fx:id="colMemoriaRam" prefWidth="101.5" text="Memoria ram" />
+            <TableColumn fx:id="colEstadoDispositivo" prefWidth="91.5" text="Estado" />
         </columns>
          <VBox.margin>
             <Insets top="10.0" />
