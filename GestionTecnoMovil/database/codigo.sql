@@ -4,7 +4,7 @@ CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
 use tecnomovil_et;
 
-DROP TABLE IF EXIST dispositivo;
+DROP TABLE IF EXISTS dispositivo;
 
 CREATE TABLE dispositivo(
     codigo varchar(7) not null,
@@ -21,7 +21,8 @@ CREATE TABLE dispositivo(
     tipo_certificacion VARCHAR(25) NULL,
     cant_mpx INT NULL,
     tipo_uso VARCHAR(15) NULL,
-    teclado_ilum BOOLEAN NULL
+    teclado_ilum BOOLEAN NULL,
+    CONSTRAINT pk_dispositivo PRIMARY KEY (codigo);
 );
 INSERT INTO dispositivo (codigo, tipo, marca, modelo, pulgada_pantalla, capacidad_bateria, almacenamiento, memoria_ram, estado_dispositivo, incluye_lapiz, tipo_pantalla, tipo_certificacion, cant_mpx, tipo_uso, teclado_ilum)
 VALUES ('TB-2043','Tablet','Samsung','Galaxy Tab S10',11,8000,128,8,'En bodega',TRUE,'Oled',NULL,NULL,NULL,NULL),

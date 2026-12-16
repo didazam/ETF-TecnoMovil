@@ -117,13 +117,14 @@
       </AnchorPane>
       <TableView fx:id="tblDispositivos" prefHeight="277.0" prefWidth="942.0">
         <columns>
-            <TableColumn fx:id="colMarca" minWidth="7.0" prefWidth="147.0" text="Marca" />
-            <TableColumn fx:id="colModelo" prefWidth="121.0" text="Modelo" />
-            <TableColumn fx:id="colPulgadas" prefWidth="121.0" text="Pulgadas" />
-            <TableColumn fx:id="colCapaBateria" prefWidth="129.0" text="Capacidad de bateria" />
-            <TableColumn fx:id="colAlmacenamiento" prefWidth="148.0" text="Almacenamiento" />
-            <TableColumn fx:id="colMemoriaRam" prefWidth="117.0" text="Memoria ram" />
-            <TableColumn fx:id="colEstadoDispositivo" prefWidth="158.0" text="Estado dispositivo" />
+            <TableColumn fx:id="colCodigo" prefWidth="103.0" text="Codigo" />
+            <TableColumn fx:id="colMarca" minWidth="7.0" prefWidth="106.0" text="Marca" />
+            <TableColumn fx:id="colModelo" prefWidth="104.0" text="Modelo" />
+            <TableColumn fx:id="colPulgadas" prefWidth="102.0" text="Pulgadas" />
+            <TableColumn fx:id="colCapaBateria" prefWidth="143.0" text="Capacidad de bateria" />
+            <TableColumn fx:id="colAlmacenamiento" prefWidth="128.0" text="Almacenamiento" />
+            <TableColumn fx:id="colMemoriaRam" prefWidth="110.0" text="Memoria ram" />
+            <TableColumn fx:id="colEstadoDispositivo" prefWidth="145.0" text="Estado dispositivo" />
         </columns>
       </TableView>
    </children>
